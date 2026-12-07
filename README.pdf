@@ -1,0 +1,112 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+8 0 obj
+<< /Length 3461 >>
+stream
+BT /F2 13 Tf 1 0 0 1 50 792 Tm (SPRING BOOT COGNITIVE SKILLS ASSESSMENT) Tj ET
+BT /F2 9 Tf 1 0 0 1 50 775 Tm (GitHub Repo: https://github.com/antor1112225/spring-boot-cognitive-skills-assessment) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 761 Tm (Student: Md. Tahmied Hasib Antor | ID: IT-24055 | Course: ICT 2207 / ICT 3107) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 736 Tm (Q1. Framework Basics - Main Class) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 723 Tm (Errors: Missing @SpringBootApplication annotation, missing imports, and args not passed to run.) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 711 Tm (Why it fails: Without @SpringBootApplication, Spring Boot does not enable auto-configuration or) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 699 Tm (component scanning, so no Spring beans or embedded web server are initialized.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 685 Tm (Fix: @SpringBootApplication public class DemoApplication {) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 674 Tm (     public static void main\(String[] args\) { SpringApplication.run\(DemoApplication.class, args\); } }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 650 Tm (Q2. Annotation: Stereotypes) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 637 Tm (Errors: OrderService uses @Repository instead of @Service. OrderRepository has no @Repository) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 625 Tm (annotation, so Spring never registers it as a bean and throws NoSuchBeanDefinitionException.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 611 Tm (Fix: @Service public class OrderService { private final OrderRepository repo;) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 600 Tm (     public OrderService\(OrderRepository repo\) { this.repo = repo; } }) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 589 Tm (     @Repository public class OrderRepository { ... }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 565 Tm (Q3. Dependency Injection) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 552 Tm (Runtime Error: NullPointerException in PaymentService\(\) constructor. Field @Autowired injection) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 540 Tm (runs AFTER the constructor finishes, so gateway is still null when gateway.init\(\) is called.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 526 Tm (Fix 1 \(Constructor\): public PaymentService\(PaymentGateway gw\) { this.gateway = gw; gw.init\(\); }) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 515 Tm (Fix 2 \(Callback\): @PostConstruct public void init\(\) { gateway.init\(\); }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 491 Tm (Q4. Dependency Injection: Ambiguity) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 478 Tm (Exception: NoUniqueBeanDefinitionException at startup. Both EmailNotifier and SmsNotifier are) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 466 Tm (@Component beans implementing Notifier, so Spring cannot choose which one to inject.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 452 Tm (Fix 1 \(@Qualifier\): public AlertService\(@Qualifier\("emailNotifier"\) Notifier n\) { this.notifier = n; }) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 441 Tm (Fix 2 \(@Primary\): @Primary @Component public class EmailNotifier implements Notifier { ... }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 417 Tm (Q5. IoC: Bean Configuration) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 404 Tm (IoC Violation: ReportService calls new AppConfig\(\).dataSource\(\) manually instead of receiving the) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 392 Tm (bean from Spring. This bypasses the CGLIB @Configuration proxy, creates new HikariDataSource) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 380 Tm (instances every call \(connection leaks\), and skips lifecycle cleanup.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 366 Tm (Fix: Inject DataSource via constructor: public ReportService\(DataSource ds\) { this.ds = ds; }) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Length 3877 >>
+stream
+BT /F2 10 Tf 1 0 0 1 50 790 Tm (Q6. JPA: Entity Mapping) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 777 Tm (Errors: 1. Missing semicolon after email. 2. Missing @Id/@GeneratedValue primary key annotation.) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 765 Tm (3. Missing getters and setters and jakarta.persistence.* imports.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 751 Tm (Fix: @Entity public class Student { @Id @GeneratedValue private Long id; private String name;) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 740 Tm (     @Column\(name = "email"\) private String email; /* getters & setters */ }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 716 Tm (Q7. JPA: Repository) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 703 Tm (Errors: 1. Declared as class instead of interface. 2. Missing ID type in JpaRepository<Student, Long>.) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 691 Tm (3. Derived query findByNameAndAge requires two parameters \(name and age\); @Repository is redundant.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 677 Tm (Fix: public interface StudentRepository extends JpaRepository<Student, Long> {) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 666 Tm (     List<Student> findByNameAndAge\(String name, int age\); }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 642 Tm (Q8. JDBC) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 629 Tm (Problems: 1. SQL Injection vulnerability via string concatenation of city into SQL query.) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 617 Tm (2. Resource leak: Connection, Statement, and ResultSet are never closed \(no try-with-resources\).) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 603 Tm (Fix \(JDBC\): try \(Connection c = DriverManager.getConnection\(url, user, pass\);) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 592 Tm (     PreparedStatement ps = c.prepareStatement\("SELECT name FROM users WHERE city = ?"\)\) {) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 581 Tm (     ps.setString\(1, city\); try \(ResultSet rs = ps.executeQuery\(\)\) { ... } }) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 570 Tm (Fix \(JdbcTemplate\): return jdbcTemplate.query\("SELECT name FROM users WHERE city = ?",) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 559 Tm (     \(rs, rowNum\) -> rs.getString\("name"\), city\);) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 535 Tm (Q9. REST API: Controller) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 522 Tm (Errors: 1. @Controller without @ResponseBody resolves view names instead of returning JSON.) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 510 Tm (2. Missing @PathVariable on id \(GET /api/users/5 passes null\). 3. Missing @RequestBody on user.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 496 Tm (Fix: @RestController @RequestMapping\("/api/users"\) public class UserController {) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 485 Tm (     @GetMapping\("/{id}"\) public User getUser\(@PathVariable Long id\) { ... }) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 474 Tm (     @PostMapping public User create\(@RequestBody User user\) { ... } }) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 450 Tm (Q10. REST API: HTTP Semantics and Error Handling) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 437 Tm (Problems: 1. Unsafe Optional.get\(\) throws NoSuchElementException \(500\) instead of 404 Not Found.) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 425 Tm (2. @PostMapping\("/delete/{id}"\) misuses POST and puts verb in URI instead of @DeleteMapping\("/{id}"\).) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 413 Tm (3. Returns plain "deleted" 200 OK without checking existence instead of 204 No Content / 404.) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 399 Tm (Fix: @GetMapping\("/{id}"\) public ResponseEntity<Product> get\(@PathVariable Long id\) {) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 388 Tm (         return repo.findById\(id\).map\(ResponseEntity::ok\).orElse\(ResponseEntity.notFound\(\).build\(\)\); }) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 377 Tm (     @DeleteMapping\("/{id}"\) public ResponseEntity<Void> delete\(@PathVariable Long id\) {) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 366 Tm (         if \(!repo.existsById\(id\)\) return ResponseEntity.notFound\(\).build\(\);) Tj ET
+BT /F3 8 Tf 1 0 0 1 50 355 Tm (         repo.deleteById\(id\); return ResponseEntity.noContent\(\).build\(\); }) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000334 00000 n 
+0000000480 00000 n 
+0000000626 00000 n 
+0000004139 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+8068
+%%EOF
